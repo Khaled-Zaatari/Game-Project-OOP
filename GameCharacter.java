@@ -1,10 +1,12 @@
 public abstract class GameCharacter implements Bewitchable {
 	protected String name;
 	protected int healthPoints;
+
 	public Location unnamed_Location_;
 
 	public GameCharacter(String name, int healthPoints) {
-		throw new UnsupportedOperationException();
+		this.name = name;
+		this.healthPoints = healthPoints;
 	}
 
 	public String getName() {
@@ -20,20 +22,24 @@ public abstract class GameCharacter implements Bewitchable {
 	}
 
 	public void heal(int amount) {
-		throw new UnsupportedOperationException();
+		healthPoints += amount;
 	}
 
 	public void takeDamage(int amount) {
-		throw new UnsupportedOperationException();
+		healthPoints -= amount;
+		if (healthPoints < 0) {
+			healthPoints = 0;
+		}
 	}
 
 	public boolean isAlive() {
-		throw new UnsupportedOperationException();
+		return healthPoints > 0;
 	}
 
 	public abstract void attack(GameCharacter c);
 
+	@Override 
 	public void applySpell(Spell s) {
-		throw new UnsupportedOperationException();
+		s.applyTo(this);
 	}
 }

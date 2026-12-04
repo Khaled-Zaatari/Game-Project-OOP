@@ -1,8 +1,8 @@
 public abstract class Spell {
-	private String name;
+	protected String name;
 
 	public Spell(String name) {
-		throw new UnsupportedOperationException();
+		this.name = name;
 	}
 
 	public String getName() {

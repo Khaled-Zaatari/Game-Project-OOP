@@ -1,9 +1,11 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class Bag extends Item {
 	private int capacity;
 	private List<Item> content;
 	public Hero unnamed_Hero_;
+
 	public ArrayList<Item> unnamed_Item_ = new ArrayList<Item>();
 
 	public int getCapacity() {
