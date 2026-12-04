@@ -4,7 +4,7 @@ public abstract class Exit {
 	public Location unnamed_Location_2;
 
 	public Exit(Location destination) {
-		throw new UnsupportedOperationException();
+		this.destination = destination;
 	}
 
 	public Location getDestination() {
@@ -14,6 +14,10 @@ public abstract class Exit {
 	public abstract boolean canCross(Hero h);
 
 	public boolean cross(Hero h) {
-		throw new UnsupportedOperationException();
+		if(!canCross(h)) {
+			return false;
+		}
+		h.setLocation(destination);
+		return true;
 	}
 }

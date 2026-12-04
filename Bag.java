@@ -3,40 +3,53 @@ import java.util.List;
 
 public class Bag extends Item {
 	private int capacity;
-	private List<Item> content;
 	public Hero unnamed_Hero_;
 
-	public ArrayList<Item> unnamed_Item_ = new ArrayList<Item>();
+	private List<Item> content = new ArrayList<Item>();
+
+	public Bag(String name, String description, int volume, int capacity) {
+		super(name, description, volume);
+		this.capacity = capacity;
+	}
 
 	public int getCapacity() {
 		return this.capacity;
 	}
 
 	public List<Item> getContent() {
-		throw new UnsupportedOperationException();
-	}
-
-	public Bag(String name, String description, int volume, int capacity) {
-		throw new UnsupportedOperationException();
+		return this.content;
 	}
 
 	public boolean add(Item i) {
-		throw new UnsupportedOperationException();
+		if (i.getVolume() <= this.freeVolume()) {
+			content.add(i);
+			return true;
+		}
+		return false;
 	}
 
 	public boolean remove(Item i) {
-		throw new UnsupportedOperationException();
+		return content.remove(i);
 	}
 
 	public Item find(String name) {
-		throw new UnsupportedOperationException();
+		for (Item item : content) {
+			if (item.getName().equals(name)) {
+				return item;
+			}
+		}
+		return null;
 	}
 
 	public int usedVolume() {
-		throw new UnsupportedOperationException();
+		int total = 0;
+		for (Item item : content) {
+			total += item.getVolume();
+		}
+		return total;
 	}
 
 	public int freeVolume() {
-		throw new UnsupportedOperationException();
+		return this.capacity - this.usedVolume();
 	}
 }

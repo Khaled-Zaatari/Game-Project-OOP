@@ -1,20 +1,27 @@
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 
 public class Location {
 	private String name;
 	private String description;
-	private Map<String, Exit> exits;
-	private List<Item> items;
-	private List<GameCharacter> characters;
+	private Map<String, Exit> exits = new HashMap<>();
+	private List<Item> items = new ArrayList<>();
+	private List<GameCharacter> characters = new ArrayList<>();
+
 	public Game unnamed_Game_;
 	public Exit unnamed_Exit_;
 	public Hero unnamed_Hero_;
+
 	public ArrayList<Exit> unnamed_Exit_2 = new ArrayList<Exit>();
 	public ArrayList<Item> unnamed_Item_ = new ArrayList<Item>();
 	public ArrayList<GameCharacter> unnamed_GameCharacter_ = new ArrayList<GameCharacter>();
 
 	public Location(String name, String description) {
-		throw new UnsupportedOperationException();
+		this.name = name;
+		this.description = description;
+	}
 	}
 
 	public String getName() {
@@ -26,11 +33,11 @@ public class Location {
 	}
 
 	public void addExit(String neighborName, Exit e) {
-		throw new UnsupportedOperationException();
+		this.exits.put(neighborName, e);
 	}
 
 	public Exit getExit(String neighborName) {
-		throw new UnsupportedOperationException();
+		return this.exits.get(neighborName);
 	}
 
 	public Map<String, Exit> getExits() {
@@ -38,15 +45,20 @@ public class Location {
 	}
 
 	public void addItem(Item i) {
-		throw new UnsupportedOperationException();
+		this.items.add(i);
 	}
 
 	public boolean removeItem(Item i) {
-		throw new UnsupportedOperationException();
+		return this.items.remove(i);
 	}
 
-	public Item findItem(String name) {
-		throw new UnsupportedOperationException();
+	public Item findItem(String itemName) {
+		for (Item item : this.items) {
+			if (item.getName().equalsIgnoreCase(itemName)) {
+				return item;
+			}
+		}
+		return null;
 	}
 
 	public List<Item> getItems() {
@@ -54,15 +66,20 @@ public class Location {
 	}
 
 	public void addCharacter(GameCharacter c) {
-		throw new UnsupportedOperationException();
+		this.characters.add(c);
 	}
 
 	public boolean removeCharacter(GameCharacter c) {
-		throw new UnsupportedOperationException();
+		return this.characters.remove(c);
 	}
 
-	public GameCharacter findCharacter(String name) {
-		throw new UnsupportedOperationException();
+	public GameCharacter findCharacter(String characterName) {
+		for (GameCharacter character : this.characters) {
+			if (character.getName().equalsIgnoreCase(characterName)) {
+				return character;
+			}
+		}
+		return null;
 	}
 
 	public List<GameCharacter> getCharacters() {
@@ -70,6 +87,6 @@ public class Location {
 	}
 
 	public String describe() {
-		throw new UnsupportedOperationException();
+		return this.description;
 	}
 }

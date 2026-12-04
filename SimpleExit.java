@@ -1,10 +1,12 @@
 public class SimpleExit extends Exit {
 
-	public boolean canCross(Hero h) {
-		throw new UnsupportedOperationException();
+	public SimpleExit(Location destination) {
+		super(destination);
 	}
 
-	public SimpleExit(Location destination) {
-		throw new UnsupportedOperationException();
+	@Override 
+	public boolean canCross(Hero h) {
+		return true;
 	}
+
 }
