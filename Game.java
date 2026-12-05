@@ -1,32 +1,89 @@
+import java.util.Map;
+import java.util.Scanner;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Game {
 	private Hero hero;
 	private Location start;
-	private Map<String, Location> locations;
-	private Map<String, Command> commands;
-	private Scanner scanner;
-	private GameStatus status;
+	private Map<String, Location> locations = new HashMap<String, Location>();
+	private Map<String, Command> commands = new LinkedHashMap<String, Command>();
+	private Scanner scanner = new Scanner(System.in);
+	private GameStatus status = GameStatus.RUNNING;
 	private Location finalLocation;
 
 	public Game() {
-		throw new UnsupportedOperationException();
+		//Commands
+		registerCommand(new GoCommand());
+		registerCommand(new LookCommand());
+		registerCommand(new HelpCommand());
+		registerCommand(new QuitCommand());
+
+		//Map
+		Location MainHall = new Location("Main Hall", "You are in the main hall of the castle.");
+		Location Kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious.");
+		MainHall.addExit("Main Hall", new SimpleExit(Kitchen));
+		Kitchen.addExit("Kitchen", new SimpleExit(MainHall));
+		addLocation(MainHall);
+		addLocation(Kitchen);
+
+		//Hero
+		hero = new Hero("Hero", 100, new Bag("backpack", "Your Backpack", 0, 100), start);
 	}
 
 	public void play() {
-		throw new UnsupportedOperationException();
+		System.out.println("Welcome to the Adventure Game! Type 'help' to see the list of commands.");
+		System.out.println(hero.getLocation().describe());
+		while (status == GameStatus.RUNNING) {
+			System.out.print("> ");
+			if (!scanner.hasNextLine()) {
+				end(GameStatus.LOST);
+				break;
+			}
+			String line = scanner.nextLine().trim().toLowerCase();
+			if (line.isEmpty()) {
+				continue;
+			}
+
+			List<String> words = new ArrayList<String>(Arrays.asList(line.split("\\s+")));
+			String commandName = words.remove(0);
+
+			Command command = commands.get(commandName);
+			if (command == null) {
+				System.out.println("Unknown command: " + commandName);
+			} 
+			else if(!hero.canDo(commandName)){
+				System.out.println("You cannot do that.");
+			}
+			else {
+				command.execute(this, words);
+			}
+			checkEnd();
+		}
+
+		if (status == GameStatus.WON) {
+			System.out.println("Congratulations! You have won the game!");
+		} else if (status == GameStatus.LOST) {
+			System.out.println("Game over. Better luck next time!");
+		}
 	}
 
 	public void end(GameStatus s) {
-		throw new UnsupportedOperationException();
+		this.status = s;
 	}
 
 	public void addLocation(Location l) {
-		throw new UnsupportedOperationException();
+		this.locations.put(l.getName(), l);
+		if (this.start == null) {
+			this.start = l;
+		}
 	}
 
 	public Location getLocation(String name) {
-		throw new UnsupportedOperationException();
+		return this.locations.get(name);
 	}
 
 	public Location getStart() {
@@ -42,7 +99,7 @@ public class Game {
 	}
 
 	public void registerCommand(Command c) {
-		throw new UnsupportedOperationException();
+		this.commands.put(c.getName(), c);
 	}
 
 	public Map<String, Command> getCommands() {
@@ -50,7 +107,7 @@ public class Game {
 	}
 
 	public static void main(String[] args) {
-		throw new UnsupportedOperationException();
+		new Game().play();
 	}
 
 	public void setFinalLocation(Location l) {
@@ -58,6 +115,14 @@ public class Game {
 	}
 
 	public void checkEnd() {
-		throw new UnsupportedOperationException();
+		if (this.status != GameStatus.RUNNING) {
+			return;
+		}
+		if(!this.hero.isAlive()) {
+			this.end(GameStatus.LOST);
+		}
+		else if(this.hero.getLocation() == this.finalLocation) {
+			this.end(GameStatus.WON);
+		}
 	}
 }

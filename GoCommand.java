@@ -1,10 +1,28 @@
+import java.util.List;
+
 public class GoCommand extends Command {
 
 	public GoCommand() {
-		throw new UnsupportedOperationException();
+		super("go", "Move to another location.");
 	}
 
+	@Override 
 	public boolean execute(Game g, List<String> args) {
-		throw new UnsupportedOperationException();
+        if (args.isEmpty()) {
+            System.out.println("Go where?");
+            return false;
+        }
+        Hero hero = g.getHero();
+        String destination = args.get(0);
+        if (hero.getLocation().getExit(destination) == null) {
+            System.out.println("You can't go there.");
+            return false;
+        }
+        if (hero.go(destination)) {
+            System.out.println(hero.getLocation().describe());
+            return true;
+        }
+        System.out.println("The way is blocked.");
+        return false;
 	}
 }

@@ -1,9 +1,12 @@
-public abstract class Command extends TakeCommand {
+import java.util.List;
+
+public abstract class Command{
 	protected String name;
 	protected String description;
 
 	public Command(String name, String description) {
-		throw new UnsupportedOperationException();
+		this.name = name;
+		this.description = description;
 	}
 
 	public String getName() {

@@ -1,10 +1,10 @@
 import java.util.Set;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 
 public class Hero extends GameCharacter {
 	private Bag backpack;
 	private Location location;
-	private Set<String> commands = new HashSet<String>();
+	private Set<String> commands = new LinkedHashSet<String>();
 	private int damage = 5;
 
 
@@ -31,19 +31,19 @@ public class Hero extends GameCharacter {
 	}
 
 	public void addCommand(String c) {
-		throw new UnsupportedOperationException();
+		this.commands.add(c);
 	}
 
 	public void removeCommand(String c) {
-		throw new UnsupportedOperationException();
+		this.commands.remove(c);
 	}
 
 	public boolean canDo(String c) {
-		throw new UnsupportedOperationException();
+		return this.commands.contains(c);
 	}
 
-	public boolean go(String name) {
-		Exit e = location.getExit(name);
+	public boolean go(String neighborName) {
+		Exit e = location.getExit(neighborName);
 		if (e == null){
 			return false;
 		}
@@ -66,10 +66,5 @@ public class Hero extends GameCharacter {
 			}
 		}
 		c.takeDamage(total);
-	}
-
-	@Override 
-	public void applySpell(Spell s) {
-		throw new UnsupportedOperationException();
 	}
 }

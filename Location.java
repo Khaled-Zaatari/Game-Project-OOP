@@ -80,6 +80,20 @@ public class Location {
 	}
 
 	public String describe() {
-		return this.description;
+		StringBuilder sb = new StringBuilder();
+		sb.append("You are in the ").append(this.name).append(".\n");
+		sb.append(this.description).append("\n");
+		if (!this.items.isEmpty()) {
+			sb.append("You see: ").append(this.items).append("\n");
+		}
+		if (!this.characters.isEmpty()) {
+			List<String> names = new ArrayList<String>();
+			for (GameCharacter c : this.characters) {
+				names.add(c.getName());
+			}
+			sb.append("Here: ").append(String.join(", ", names)).append("\n");
+		}
+		sb.append("Exits: ").append(String.join(", ", this.exits.keySet()));
+		return sb.toString();
 	}
 }

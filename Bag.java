@@ -33,7 +33,7 @@ public class Bag extends Item {
 
 	public Item find(String name) {
 		for (Item item : content) {
-			if (item.getName().equals(name)) {
+			if (item.getName().equalsIgnoreCase(name)) {
 				return item;
 			}
 		}
