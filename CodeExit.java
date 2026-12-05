@@ -3,14 +3,20 @@ public class CodeExit extends Exit {
 	private boolean unlocked;
 
 	public CodeExit(Location destination, String secretCode) {
-		throw new UnsupportedOperationException();
+		super(destination);
+		this.secretCode = secretCode;
+		this.unlocked = false;
 	}
 
 	public boolean tryCode(String code) {
-		throw new UnsupportedOperationException();
+		if (code.equals(this.secretCode)) {
+			this.unlocked = true;
+		}
+		return this.unlocked;
 	}
 
+	@Override 
 	public boolean canCross(Hero h) {
-		throw new UnsupportedOperationException();
+		return this.unlocked;
 	}
 }

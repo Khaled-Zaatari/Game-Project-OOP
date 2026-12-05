@@ -27,24 +27,33 @@ public class Game {
 		registerCommand(new TalkCommand());
 
 		//Map
-		Location MainHall = new Location("Main Hall", "You are in the main hall of the castle.");
-		Location Kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious.");
-		
-		MainHall.addExit("Main Hall", new SimpleExit(Kitchen));
-		Kitchen.addExit("Kitchen", new SimpleExit(MainHall));
-		
-		//items for the map
-		Kitchen.addItem(new Food("apple", "A juicy red apple.", 1, 10));
-		Kitchen.addItem(new Food("bread", "A loaf of bread.", 2, 15));
-		Kitchen.addItem(new Weapon("Knife", "A sharp kitchen knife.", 1, 5));
-		
-		//Characters for the map
-		Kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", null));
-		MainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs.", null));
-		MainHall.addCharacter(new Monster("rat", 15, 3));
+		Location mainHall = new Location("Main Hall", "You are in the main hall of the castle.");
+		Location kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious.");
+		Location library = new Location("Library", "You are in the library. It is quiet and peaceful.");
+		Location vault = new Location("Vault", "You are in the Vault. Your eyes light up seeing the treasures hidden inside.");
 
-		addLocation(MainHall);
-		addLocation(Kitchen);
+		mainHall.addExit("Main Hall", new SimpleExit(kitchen));
+		kitchen.addExit("Kitchen", new SimpleExit(mainHall));
+		mainHall.addExit("library", new LockedExit(library, 1));
+		library.addExit("mainHall", new SimpleExit(mainHall));
+		library.addExit("vault", new CodeExit(vault, "1234"));
+
+		//items for the map
+		kitchen.addItem(new Food("apple", "A juicy red apple.", 1, 10));
+		kitchen.addItem(new Food("bread", "A loaf of bread.", 2, 15));
+		kitchen.addItem(new Weapon("Knife", "A sharp kitchen knife.", 1, 5));
+		kitchen.addItem(new Key("key", "A small golden key", 1, 1));
+
+		//Characters for the map
+		kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", null));
+		mainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs.", null));
+		mainHall.addCharacter(new Monster("rat", 15, 3));
+
+		addLocation(mainHall);
+		addLocation(kitchen);
+		addLocation(library);
+		addLocation(vault);
+		setFinalLocation(vault);
 
 		//Hero
 		hero = new Hero("Hero", 100, new Bag("backpack", "Your Backpack", 0, 100), start);

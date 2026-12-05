@@ -18,6 +18,10 @@ public class GoCommand extends Command {
             System.out.println("You can't go there.");
             return false;
         }
+		Exit exit = hero.getLocation().getExit(destination);
+		if (exit instanceof CodeExit && args.size() < 2) {
+			((CodeExit) exit).tryCode(args.get(1));
+		}
         if (hero.go(destination)) {
             System.out.println(hero.getLocation().describe());
             return true;
