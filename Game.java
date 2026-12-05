@@ -23,6 +23,8 @@ public class Game {
 		registerCommand(new QuitCommand());
 		registerCommand(new TakeCommand());
 		registerCommand(new UseCommand());
+		registerCommand(new AttackCommand());
+		registerCommand(new TalkCommand());
 
 		//Map
 		Location MainHall = new Location("Main Hall", "You are in the main hall of the castle.");
@@ -36,6 +38,11 @@ public class Game {
 		Kitchen.addItem(new Food("bread", "A loaf of bread.", 2, 15));
 		Kitchen.addItem(new Weapon("Knife", "A sharp kitchen knife.", 1, 5));
 		
+		//Characters for the map
+		Kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", null));
+		MainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs.", null));
+		MainHall.addCharacter(new Monster("rat", 15, 3));
+
 		addLocation(MainHall);
 		addLocation(Kitchen);
 

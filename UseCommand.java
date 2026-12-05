@@ -13,7 +13,7 @@ public class UseCommand extends Command {
 			return false;
 		}
 		Hero hero = g.getHero();
-		Item item = hero.getBackpack().findItem(args.get(0));
+		Item item = hero.getBackpack().find(args.get(0));
 		if (item == null) {
 			System.out.println("You don't have a " + args.get(0) + ".");
 			return false;
@@ -22,7 +22,7 @@ public class UseCommand extends Command {
 		if (args.size() > 1) {
 			target = hero.getLocation().findItem(args.get(1));
 			if (target == null) {
-				target = her.getLocation().findItem(args.get(1));
+				target = hero.getLocation().findItem(args.get(1));
 			}
 			if (target == null) {
 				System.out.println("There is no " + args.get(1) + " here.");

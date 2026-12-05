@@ -2,18 +2,17 @@ public class Monster extends GameCharacter {
 	private int damage;
 
 	public Monster(String name, int healthPoints, int damage) {
-		throw new UnsupportedOperationException();
+		super(name, healthPoints);
+		this.damage = damage;
 	}
 
 	public int getDamage() {
 		return this.damage;
 	}
 
+	@Override 
 	public void attack(GameCharacter c) {
-		throw new UnsupportedOperationException();
-	}
-
-	public void applySpell(Spell s) {
-		throw new UnsupportedOperationException();
+		System.out.println(this.getName() + " attacks " + c.getName() + " for " + this.damage + " damage.");
+		c.takeDamage(this.damage);
 	}
 }

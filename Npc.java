@@ -3,7 +3,9 @@ public class Npc extends GameCharacter implements Spellcaster {
 	private Spell spell;
 
 	public Npc(String name, int healthPoints, String dialogue, Spell spell) {
-		throw new UnsupportedOperationException();
+		super(name, healthPoints);
+		this.dialogue = dialogue;
+		this.spell = spell;
 	}
 
 	public String getDialogue() {
@@ -11,22 +13,20 @@ public class Npc extends GameCharacter implements Spellcaster {
 	}
 
 	public String talk() {
-		throw new UnsupportedOperationException();
+		return this.dialogue;
 	}
 
+	@Override 
 	public void cast(Spell s, Bewitchable target) {
-		throw new UnsupportedOperationException();
+		target.applySpell(s);
 	}
 
+	@Override 
 	public void attack(GameCharacter c) {
-		throw new UnsupportedOperationException();
+		System.out.println(this.getName() + " refuses to attack " + c.getName() + ".");
 	}
 
 	public Spell getSpell() {
 		return this.spell;
-	}
-
-	public void applySpell(Spell s) {
-		throw new UnsupportedOperationException();
 	}
 }
