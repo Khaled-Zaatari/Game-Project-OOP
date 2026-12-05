@@ -19,7 +19,7 @@ public class GoCommand extends Command {
             return false;
         }
 		Exit exit = hero.getLocation().getExit(destination);
-		if (exit instanceof CodeExit && args.size() < 2) {
+		if (exit instanceof CodeExit && args.size() > 1) {
 			((CodeExit) exit).tryCode(args.get(1));
 		}
         if (hero.go(destination)) {

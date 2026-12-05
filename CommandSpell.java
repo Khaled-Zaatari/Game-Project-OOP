@@ -3,10 +3,23 @@ public class CommandSpell extends Spell {
 	private boolean addsCommand;
 
 	public CommandSpell(String name, String commandName, boolean addsCommand) {
-		throw new UnsupportedOperationException();
+		super(name);
+		this.commandName = commandName;
+		this.addsCommand = addsCommand;
 	}
 
+	@Override
 	public void applyTo(Bewitchable target) {
-		throw new UnsupportedOperationException();
+		if(target instanceof Hero){
+			Hero h = (Hero) target;
+			if(this.addsCommand){
+				h.addCommand(this.commandName);
+				System.out.println("You can now use the command:" + this.commandName);
+			}
+			else{
+				h.removeCommand(this.commandName);
+				System.out.println("You can no longer use the command: " + this.commandName);
+			}
+		}
 	}
 }

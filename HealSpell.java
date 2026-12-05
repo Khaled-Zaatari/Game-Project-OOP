@@ -2,10 +2,16 @@ public class HealSpell extends Spell {
 	private int amount;
 
 	public HealSpell(String name, int amount) {
-		throw new UnsupportedOperationException();
+		super(name);
+		this.amount = amount;
 	}
 
+	@Override 
 	public void applyTo(Bewitchable target) {
-		throw new UnsupportedOperationException();
+		if (target instanceof GameCharacter){
+			GameCharacter c = (GameCharacter) target;
+			c.heal(this.amount);
+			System.out.println(c.getName() + " recovers " + this.amount + " HP ( You are at " + c.getHealthPoints() + " Total HP.");
+		}
 	}
 }

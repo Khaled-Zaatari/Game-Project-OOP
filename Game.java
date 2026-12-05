@@ -16,7 +16,7 @@ public class Game {
 	private Location finalLocation;
 
 	public Game() {
-		//Commands
+		//---Commands---
 		registerCommand(new GoCommand());
 		registerCommand(new LookCommand());
 		registerCommand(new HelpCommand());
@@ -26,27 +26,36 @@ public class Game {
 		registerCommand(new AttackCommand());
 		registerCommand(new TalkCommand());
 
-		//Map
-		Location mainHall = new Location("Main Hall", "You are in the main hall of the castle.");
-		Location kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious.");
-		Location library = new Location("Library", "You are in the library. It is quiet and peaceful.");
+		//---Map---
+		Location mainHall = new Location("Main Hall", "You are in the main hall of the castle. Your feel tiny in comparison to these vast halls");
+		Location kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious, you spot a chef sitting down on the kitchen counter.");
+		Location library = new Location("Library", "You are in the library. It is quiet and peaceful, you spot a librarian who hasnt lifted his head once to greet you.");
 		Location vault = new Location("Vault", "You are in the Vault. Your eyes light up seeing the treasures hidden inside.");
 
-		mainHall.addExit("Main Hall", new SimpleExit(kitchen));
-		kitchen.addExit("Kitchen", new SimpleExit(mainHall));
+		mainHall.addExit("kitchen", new SimpleExit(kitchen));
+		kitchen.addExit("hall", new SimpleExit(mainHall));
 		mainHall.addExit("library", new LockedExit(library, 1));
-		library.addExit("mainHall", new SimpleExit(mainHall));
+		library.addExit("hall", new SimpleExit(mainHall));
 		library.addExit("vault", new CodeExit(vault, "1234"));
 
-		//items for the map
+		//---Items for the map---
+
+		//Food
 		kitchen.addItem(new Food("apple", "A juicy red apple.", 1, 10));
 		kitchen.addItem(new Food("bread", "A loaf of bread.", 2, 15));
+		//Weapons
 		kitchen.addItem(new Weapon("Knife", "A sharp kitchen knife.", 1, 5));
+		//Misc
 		kitchen.addItem(new Key("key", "A small golden key", 1, 1));
 
-		//Characters for the map
-		kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", null));
+
+		//---Characters for the map---
+		//Npcs
+		kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", new CommandSpell("learn-use", "use", true)));
 		mainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs.", null));
+		library.addCharacter(new Npc("librarian", 30, "Knowledge restores the body.", new HealSpell("restore", 20)));
+
+		//Monsters
 		mainHall.addCharacter(new Monster("rat", 15, 3));
 
 		addLocation(mainHall);
@@ -57,6 +66,11 @@ public class Game {
 
 		//Hero
 		hero = new Hero("Hero", 100, new Bag("backpack", "Your Backpack", 0, 100), start);
+		for (String commandName : commands.keySet()){
+			if(!commandName.equals((commandName))){
+				hero.addCommand(commandName);
+			}
+		}
 	}
 
 	public void play() {
