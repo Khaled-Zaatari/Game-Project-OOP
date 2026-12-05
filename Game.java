@@ -21,12 +21,21 @@ public class Game {
 		registerCommand(new LookCommand());
 		registerCommand(new HelpCommand());
 		registerCommand(new QuitCommand());
+		registerCommand(new TakeCommand());
+		registerCommand(new UseCommand());
 
 		//Map
 		Location MainHall = new Location("Main Hall", "You are in the main hall of the castle.");
 		Location Kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious.");
+		
 		MainHall.addExit("Main Hall", new SimpleExit(Kitchen));
 		Kitchen.addExit("Kitchen", new SimpleExit(MainHall));
+		
+		//items for the map
+		Kitchen.addItem(new Food("apple", "A juicy red apple.", 1, 10));
+		Kitchen.addItem(new Food("bread", "A loaf of bread.", 2, 15));
+		Kitchen.addItem(new Weapon("Knife", "A sharp kitchen knife.", 1, 5));
+		
 		addLocation(MainHall);
 		addLocation(Kitchen);
 
