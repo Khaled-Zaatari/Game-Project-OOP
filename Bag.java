@@ -3,7 +3,6 @@ import java.util.List;
 
 public class Bag extends Item {
 	private int capacity;
-	public Hero unnamed_Hero_;
 
 	private List<Item> content = new ArrayList<Item>();
 

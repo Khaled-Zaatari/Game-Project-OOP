@@ -8,10 +8,6 @@ public class Game {
 	private Scanner scanner;
 	private GameStatus status;
 	private Location finalLocation;
-	public Hero unnamed_Hero_;
-	public ArrayList<Command> unnamed_Command_ = new ArrayList<Command>();
-	public ArrayList<Location> unnamed_Location_ = new ArrayList<Location>();
-	public GameStatus unnamed_GameStatus_;
 
 	public Game() {
 		throw new UnsupportedOperationException();

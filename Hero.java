@@ -7,9 +7,6 @@ public class Hero extends GameCharacter {
 	private Set<String> commands = new HashSet<String>();
 	private int damage = 5;
 
-	public Game unnamed_Game_;
-	public Bag unnamed_Bag_;
-	public Location unnamed_Location_;
 
 	public Hero(String name, int healthPoints, Bag backpack, Location location) {
 		super(name, healthPoints);
@@ -46,7 +43,7 @@ public class Hero extends GameCharacter {
 	}
 
 	public boolean go(String name) {
-		Exit e = location.getExit(neighborName);
+		Exit e = location.getExit(name);
 		if (e == null){
 			return false;
 		}

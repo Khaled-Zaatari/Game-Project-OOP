@@ -10,18 +10,11 @@ public class Location {
 	private List<Item> items = new ArrayList<>();
 	private List<GameCharacter> characters = new ArrayList<>();
 
-	public Game unnamed_Game_;
-	public Exit unnamed_Exit_;
-	public Hero unnamed_Hero_;
 
-	public ArrayList<Exit> unnamed_Exit_2 = new ArrayList<Exit>();
-	public ArrayList<Item> unnamed_Item_ = new ArrayList<Item>();
-	public ArrayList<GameCharacter> unnamed_GameCharacter_ = new ArrayList<GameCharacter>();
 
 	public Location(String name, String description) {
 		this.name = name;
 		this.description = description;
-	}
 	}
 
 	public String getName() {

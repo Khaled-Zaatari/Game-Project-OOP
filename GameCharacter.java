@@ -2,7 +2,6 @@ public abstract class GameCharacter implements Bewitchable {
 	protected String name;
 	protected int healthPoints;
 
-	public Location unnamed_Location_;
 
 	public GameCharacter(String name, int healthPoints) {
 		this.name = name;

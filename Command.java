@@ -1,7 +1,6 @@
 public abstract class Command extends TakeCommand {
 	protected String name;
 	protected String description;
-	public Game unnamed_Game_;
 
 	public Command(String name, String description) {
 		throw new UnsupportedOperationException();

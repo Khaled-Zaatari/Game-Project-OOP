@@ -3,14 +3,11 @@ public class Item implements Bewitchable {
 	private String description;
 	private int volume;
 
-	public Location unnamed_Location_;
-	public Bag unnamed_Bag_;
 
 	public Item(String name, String description, int volume) {
 		this.name = name;
 		this.description = description;
 		this.volume = volume;
-	}
 	}
 
 	public String getName() {

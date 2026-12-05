@@ -1,7 +1,5 @@
 public abstract class Exit {
 	private Location destination;
-	public Location unnamed_Location_;
-	public Location unnamed_Location_2;
 
 	public Exit(Location destination) {
 		this.destination = destination;
