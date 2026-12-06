@@ -1,4 +1,4 @@
-ADVENTURE GAME - POO, L3 Informatique, Universite de Poitiers
+ADVENTURE GAME - POO & IHM 1, L3 Informatique, Universite de Poitiers
 Authors: El Zaatari Khaled, Ben Said Zaineb
 
 A text-based adventure game played in the console, in the style of
@@ -6,17 +6,23 @@ Colossal Cave Adventure.
 
 1. REQUIREMENTS
    - A JDK (Java Development Kit), version 8 or above (javac and java must work).
+   - To run the tests only: JUnit 4 (junit4.jar and hamcrest-core.jar).
+     On Ubuntu: sudo apt install junit4
 
-2. INSTALL (compile)
-   Open a terminal in the folder that contains src/ and test/ (the folder
-   where you unzipped the archive), then run:
+2. COMPILE
+   The sources are organised in packages (one folder per package) in src/.
+   Go into the src folder and compile the main class; javac compiles
+   automatically all the classes it uses:
 
-       mkdir -p bin
-       javac -d bin $(find src -name "*.java")
+       cd src
+       javac game/Game.java
 
-3. USE (run the game)
+   (To compile every file of every package: javac */*.java)
 
-       java -cp bin game.Game
+3. PLAY
+   From the src folder:
+
+       java game.Game
 
    The game reads what you type in the console, word by word, in the form
    COMMAND [ARGS]. Type "help" to list the commands you can use.
@@ -41,7 +47,33 @@ Colossal Cave Adventure.
    if the hero dies, or if you quit.
 
 4. TESTS
-//(working on it)
+   The tests are written with JUnit 4, like in TP3: one test class per class
+   (XxxIT), in the same package as the class, in the test/ folder, and a test
+   suite (game/GameTestSuite) that runs all of them.
+
+   To compile and run all the tests, from the folder that contains src/ and test/:
+
+       export CLASSPATH=src:test:/usr/share/java/junit4.jar:/usr/share/java/hamcrest-core.jar
+       javac test/*/*.java
+       java org.junit.runner.JUnitCore game.GameTestSuite
+
+   (With NetBeans, as in TP3: right click on GameTestSuite, then Test File.)
+
+   Types of tests:
+     - Unit tests: each class is tested alone (items/, world/, characters/,
+       spells/): bag capacity, exits (simple, locked by a key, protected by a
+       code), hero (moves, takes, commands, attack), monsters, npcs, spells.
+     - White-box tests: chosen from the structure of the code, to cover every
+       branch (for example LockedExitIT: empty backpack, item that is not a
+       key, wrong key, right key; CommandSpellIT: target that is a hero or not).
+     - Integration tests: the classes are then tested together, in a bottom-up
+       order (the order of the classes in GameTestSuite): the commands
+       (commands/) work on a real Game with its map, hero and items.
+     - Functional (black-box) tests, written from the specification: the 7
+       mandatory commands exist, the command list can change (a spell adds
+       a command), a new command can be added, and whole scenarios of the
+       player (win, lose, quit) in game/GameIT.
+     - Non-regression: the whole suite can be run again after each change.
 
 5. CONTENT OF THE ARCHIVE
    src/game        Game (main class, input loop), GameStatus
@@ -50,5 +82,5 @@ Colossal Cave Adventure.
    src/items       Item, Food, Weapon, Key, Bag (the backpack)
    src/characters  GameCharacter, Hero, Monster, Npc
    src/spells      Bewitchable, Spellcaster, Spell, CommandSpell, HealSpell
-   test/           unit tests and scenario tests
-   docs/           UML class diagram (Adventure Game.jpg)
+   test/           JUnit tests (same packages as src/)
+   docs/           UML class diagram
