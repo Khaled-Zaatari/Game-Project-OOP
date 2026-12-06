@@ -1,7 +1,7 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
 
 public class Location {
 	private String name;
@@ -80,20 +80,32 @@ public class Location {
 	}
 
 	public String describe() {
-		StringBuilder sb = new StringBuilder();
-		sb.append("You are in the ").append(this.name).append(".\n");
-		sb.append(this.description).append("\n");
+		String result = "== " + this.name + " ==\n";
+		result = result + this.description + "\n";
+
 		if (!this.items.isEmpty()) {
-			sb.append("You see: ").append(this.items).append("\n");
+			result = result + "You see: " + this.items + "\n";
 		}
+
 		if (!this.characters.isEmpty()) {
-			List<String> names = new ArrayList<String>();
+			String names = "";
 			for (GameCharacter c : this.characters) {
-				names.add(c.getName());
+				if (!names.isEmpty()) {
+					names = names + ", ";
+				}
+				names = names + c.getName();
 			}
-			sb.append("Here: ").append(String.join(", ", names)).append("\n");
+			result = result + "Here: " + names + "\n";
 		}
-		sb.append("Exits: ").append(String.join(", ", this.exits.keySet()));
-		return sb.toString();
+
+		String exitNames = "";
+		for (String exitName : this.exits.keySet()) {
+			if (!exitNames.isEmpty()) {
+				exitNames = exitNames + ", ";
+			}
+			exitNames = exitNames + exitName;
+		}
+		result = result + "Exits: " + exitNames;
+		return result;
 	}
 }

@@ -11,7 +11,7 @@ public class HealSpell extends Spell {
 		if (target instanceof GameCharacter){
 			GameCharacter c = (GameCharacter) target;
 			c.heal(this.amount);
-			System.out.println(c.getName() + " recovers " + this.amount + " HP ( You are at " + c.getHealthPoints() + " Total HP.");
+			System.out.println(c.getName() + " recovers " + this.amount + " HP (" + c.getHealthPoints() + " HP).");
 		}
 	}
 }

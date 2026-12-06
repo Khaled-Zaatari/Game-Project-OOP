@@ -14,7 +14,7 @@ public class CommandSpell extends Spell {
 			Hero h = (Hero) target;
 			if(this.addsCommand){
 				h.addCommand(this.commandName);
-				System.out.println("You can now use the command:" + this.commandName);
+				System.out.println("You can now use the command: " + this.commandName);
 			}
 			else{
 				h.removeCommand(this.commandName);

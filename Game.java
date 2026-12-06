@@ -27,16 +27,22 @@ public class Game {
 		registerCommand(new TalkCommand());
 
 		//---Map---
-		Location mainHall = new Location("Main Hall", "You are in the main hall of the castle. Your feel tiny in comparison to these vast halls");
+		Location mainHall = new Location("Main Hall", "You are in the main hall of the castle. You feel tiny in comparison to these vast halls");
 		Location kitchen = new Location("Kitchen", "You are in the kitchen. It smells delicious, you spot a chef sitting down on the kitchen counter.");
-		Location library = new Location("Library", "You are in the library. It is quiet and peaceful, you spot a librarian who hasnt lifted his head once to greet you.");
+		Location library = new Location("Library", "You are in the library. It is quiet and peaceful, you spot a librarian who hasn't lifted his head once to greet you.");
 		Location vault = new Location("Vault", "You are in the Vault. Your eyes light up seeing the treasures hidden inside.");
+		Location dungeon = new Location("Dungeon", "You are in the dungeon, you see a vault in the back of the room but goblins are guarding the entrance");
 
 		mainHall.addExit("kitchen", new SimpleExit(kitchen));
-		kitchen.addExit("hall", new SimpleExit(mainHall));
 		mainHall.addExit("library", new LockedExit(library, 1));
+
+		kitchen.addExit("hall", new SimpleExit(mainHall));
+
 		library.addExit("hall", new SimpleExit(mainHall));
-		library.addExit("vault", new CodeExit(vault, "1234"));
+		library.addExit("dungeon", new SimpleExit(dungeon));
+
+		dungeon.addExit("vault", new CodeExit(vault, "1234"));
+		dungeon.addExit("library", new SimpleExit(library));
 
 		//---Items for the map---
 
@@ -52,8 +58,9 @@ public class Game {
 		//---Characters for the map---
 		//Npcs
 		kitchen.addCharacter(new Npc("Chef", 50, "I am the chef of this castle. I can give you some food if you are hungry.", new CommandSpell("learn-use", "use", true)));
-		mainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs.", null));
+		mainHall.addCharacter(new Npc("Guard", 100, "I am the guard of this castle. I will protect it at all costs. They say the vault code is 1234", null));
 		library.addCharacter(new Npc("librarian", 30, "Knowledge restores the body.", new HealSpell("restore", 20)));
+		dungeon.addCharacter(new Monster("goblin", 40, 20));
 
 		//Monsters
 		mainHall.addCharacter(new Monster("rat", 15, 3));
@@ -62,12 +69,13 @@ public class Game {
 		addLocation(kitchen);
 		addLocation(library);
 		addLocation(vault);
+		addLocation(dungeon);
 		setFinalLocation(vault);
 
 		//Hero
 		hero = new Hero("Hero", 100, new Bag("backpack", "Your Backpack", 0, 100), start);
 		for (String commandName : commands.keySet()){
-			if(!commandName.equals((commandName))){
+			if(!commandName.equals(("use"))){
 				hero.addCommand(commandName);
 			}
 		}

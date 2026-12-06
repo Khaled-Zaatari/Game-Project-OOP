@@ -20,7 +20,7 @@ public class UseCommand extends Command {
 		}
 		Item target = null;
 		if (args.size() > 1) {
-			target = hero.getLocation().findItem(args.get(1));
+			target = hero.getBackpack().find(args.get(1));
 			if (target == null) {
 				target = hero.getLocation().findItem(args.get(1));
 			}

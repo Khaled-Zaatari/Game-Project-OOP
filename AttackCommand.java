@@ -26,7 +26,7 @@ public class AttackCommand extends Command {
 		}
 		else{
 			target.attack(hero);
-			System.out.println(target.getName() + " attacks you. " + "You have " + hero.getHealthPoints() + " HP left.");
+			System.out.println("You have " + hero.getHealthPoints() + " HP left.");
 		}
 		return true;
 	}
